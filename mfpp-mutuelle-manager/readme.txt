@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 3.7.5
+MFPP Mutuelle Manager — Version 3.8.0
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -34,3 +34,6 @@ Limites de portée (à ne pas confondre avec fonctions déjà réalisées):
 
 3.1.0 : espace Direction médicale à onglets, thème médical, bannière locale. Aucune migration supplémentaire.
 3.3.1 : contrôle explicite des inscriptions publiques, villes dépendantes de la province et paramètres de couverture en lecture seule.
+
+= 3.8.0 =
+Restrictions par rôle, consultation des bénéficiaires et rapports filtrés.

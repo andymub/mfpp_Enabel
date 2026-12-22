@@ -1,11 +1,11 @@
 <?php
 if (!defined('ABSPATH')) exit;
 final class MFPP_Reporting {
- static function allowed(){return (bool)array_intersect((array)wp_get_current_user()->roles,['administrator','manager']);}
+ static function allowed(){return MFPP_Mutuelle_Manager::allowed();}
  static function guard(){if(!self::allowed())wp_die('Accès réservé aux administrateurs et managers.','MFPP',['response'=>403]);}
- static function tabs(){return ['dashboard'=>'Tableau de bord','members'=>'Adhérents','payments'=>'Paiements','family'=>'Affiliations','finance'=>'Finances','alerts'=>'Alertes','medical'=>'Direction médicale','stats'=>'Statistiques','audit'=>'Journal des activités'];}
+ static function tabs(){$tabs=['dashboard'=>'Tableau de bord','members'=>'Adhérents','payments'=>'Paiements','family'=>'Affiliations','finance'=>'Finances','alerts'=>'Alertes','medical'=>'Direction médicale','stats'=>'Statistiques','audit'=>'Journal des activités'];if(MFPP_Mutuelle_Manager::manage_members())return $tabs;$keys=MFPP_Mutuelle_Manager::financial()?['payments','finance','alerts','stats']:['medical','stats'];return array_intersect_key($tabs,array_flip($keys));}
  static function menu(){if(self::allowed())add_submenu_page('mfpp-home','Rapports','Rapports','read','mfpp-reporting',[__CLASS__,'page']);}
- static function filters(){ $tab=sanitize_key($_GET['tab']??'dashboard');if(!isset(self::tabs()[$tab]))$tab='dashboard';$a=[];foreach(['from','to'] as $k){$v=sanitize_text_field(wp_unslash($_GET[$k]??''));if($v!==''&&(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$v)||!checkdate((int)substr($v,5,2),(int)substr($v,8,2),(int)substr($v,0,4))))wp_die('Date invalide.');$a[$k]=$v;}if($a['from']&&$a['to']&&$a['from']>$a['to'])wp_die('Période invalide.');return [$tab,$a];}
+ static function filters(){ $tab=sanitize_key($_GET['tab']??'dashboard');if(!isset(self::tabs()[$tab])){if(isset($_GET['tab']))wp_die('Accès interdit','MFPP',['response'=>403]);$tab=array_key_first(self::tabs());}$a=[];foreach(['from','to'] as $k){$v=sanitize_text_field(wp_unslash($_GET[$k]??''));if($v!==''&&(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$v)||!checkdate((int)substr($v,5,2),(int)substr($v,8,2),(int)substr($v,0,4))))wp_die('Date invalide.');$a[$k]=$v;}if($a['from']&&$a['to']&&$a['from']>$a['to'])wp_die('Période invalide.');return [$tab,$a];}
  static function period($col,$a){global $wpdb;$s='1=1';if($a['from'])$s.=$wpdb->prepare(" AND $col >= %s",$a['from']);if($a['to'])$s.=$wpdb->prepare(" AND DATE($col) <= %s",$a['to']);return $s;}
  static function dataset($tab,$a){global $wpdb;$t=MFPP_Mutuelle_Manager::tables();$m=$t['members'];$p=$t['payments'];$d=$t['dependents'];$r=$t['relationships'];$l=$t['audit'];$f=MFPP_Medical::t('health_facilities');$mt=MFPP_Medical::t('medical_tickets');$wm=self::period('m.join_date',$a);$wp=self::period('p.payment_date',$a);$wt=self::period('t.orientation',$a);$wa=self::period('a.created_at',$a);$today=current_time('Y-m-d');
  switch($tab){
