@@ -40,3 +40,11 @@
 .mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye:hover{color:#09245f!important}
 .mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye:focus-visible{outline:2px solid #174a96!important;outline-offset:2px}
 .mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye .dashicons{width:21px;height:21px;font-size:21px}
+/* Collapsible bulk imports, independent of the individual forms. */
+.mfpp-wrap .mfpp-bulk-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.mfpp-wrap .mfpp-bulk-heading h2{margin:0}
+.mfpp-wrap .mfpp-bulk-toggle{display:inline-flex;align-items:center;gap:7px;color:#087344;background:#e8f6ed;border:0;border-radius:6px;padding:9px 12px;font-weight:600;cursor:pointer;text-align:left;flex:0 1 auto;align-self:center}
+.mfpp-wrap .mfpp-bulk-toggle:hover{text-decoration:underline;background:#d9f0e2}
+.mfpp-wrap .mfpp-bulk-toggle:focus-visible{outline:2px solid #087344;outline-offset:3px}
+.mfpp-wrap :is(#mfpp-bulk-member,#mfpp-bulk-dependent){margin:0 0 18px;background:#f5faf7;border:1px solid #b9ddc7;box-shadow:none}
+.mfpp-wrap :is(#mfpp-bulk-member,#mfpp-bulk-dependent)[hidden],.mfpp-wrap #mfpp-bulk-dependent [hidden]{display:none!important}
