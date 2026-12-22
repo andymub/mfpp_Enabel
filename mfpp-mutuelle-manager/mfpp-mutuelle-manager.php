@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MFPP Mutuelle Manager
  * Description: Gestion professionnelle des adhésions, ménages, ayants droit, cotisations et statistiques de la Mutuelle Famille, Protection et Progrès (MFPP).
- * Version: 4.3.3
+ * Version: 4.3.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: mfpp-mutuelle-manager
@@ -281,7 +281,7 @@ add_action('current_screen', function($screen) {
     add_filter('admin_footer_text', function($text) {
         return '<span style="color:#09245f;font-style:normal;line-height:1.6"><strong>© 2026 MFPP — Mutuelle Famille, Protection et Progrès</strong><br>Système intégré de gestion administrative, financière et médicale.<br><strong>Développé par Enabel</strong></span>';
     }, 99);
-    add_filter('update_footer', function($text) { return 'Version 4.3.3'; }, 99);
+    add_filter('update_footer', function($text) { return 'Version 4.3.4'; }, 99);
     add_action('admin_head', function() {
         echo '<style>#wpfooter{position:relative;display:flow-root;border-top:1px solid #dce3ee;padding-top:12px;padding-bottom:12px}#wpfooter #footer-left{max-width:100%;font-style:normal}#wpfooter #footer-upgrade{color:#09245f;font-weight:600}</style>';
     });
@@ -289,9 +289,9 @@ add_action('current_screen', function($screen) {
 
 require_once __DIR__."/feedback.php";
 
-add_action('admin_enqueue_scripts',function(){if(MFPP_Mutuelle_Manager::allowed() && strpos(sanitize_key($_GET['page']??''),'mfpp-')===0)wp_enqueue_style('mfpp-menu-hero',plugins_url('menu-hero.css',__FILE__),[], '4.3.3');},99);
+add_action('admin_enqueue_scripts',function(){if(MFPP_Mutuelle_Manager::allowed() && strpos(sanitize_key($_GET['page']??''),'mfpp-')===0)wp_enqueue_style('mfpp-menu-hero',plugins_url('menu-hero.css',__FILE__),[], '4.3.4');},99);
 
-add_action('admin_enqueue_scripts',function(){if(MFPP_Mutuelle_Manager::allowed() && strpos(sanitize_key($_GET['page']??''),'mfpp-')===0){wp_enqueue_style('mfpp-admin-responsive',plugins_url('admin-responsive.css',__FILE__),['mfpp-menu-hero'],'4.3.3');wp_enqueue_script('mfpp-admin-responsive',plugins_url('admin-responsive.js',__FILE__),[],'4.3.3',true);}},1000);
+add_action('admin_enqueue_scripts',function(){if(MFPP_Mutuelle_Manager::allowed() && strpos(sanitize_key($_GET['page']??''),'mfpp-')===0){wp_enqueue_style('mfpp-admin-responsive',plugins_url('admin-responsive.css',__FILE__),['mfpp-menu-hero'],'4.3.4');wp_enqueue_script('mfpp-admin-responsive',plugins_url('admin-responsive.js',__FILE__),[],'4.3.4',true);}},1000);
 
 add_action('admin_post_mfpp_audit_export',['MFPP_Mutuelle_Manager','audit_export']);
 
@@ -299,6 +299,6 @@ require_once __DIR__.'/bulk-import.php';
 require_once __DIR__.'/lifecycle.php';
 
 function mfpp_display_date($v){return preg_replace('/(?<![\w-])(\d{4})-(\d{2})-(\d{2})(?![\w-])/','$3-$2-$1',(string)$v);}
-add_action('admin_enqueue_scripts',function(){if(strpos(sanitize_key($_GET['page']??''),'mfpp-')===0)wp_enqueue_script('mfpp-date-display',plugins_url('date-display.js',__FILE__),[],'4.3.3',true);});
+add_action('admin_enqueue_scripts',function(){if(strpos(sanitize_key($_GET['page']??''),'mfpp-')===0)wp_enqueue_script('mfpp-date-display',plugins_url('date-display.js',__FILE__),[],'4.3.4',true);});
 
-add_action("admin_enqueue_scripts",function(){if(MFPP_Mutuelle_Manager::allowed() && sanitize_key($_GET["page"]??"")==="mfpp-members")wp_enqueue_script("mfpp-floating-actions",plugins_url("floating-actions.js",__FILE__),[],"4.3.3",true);});
+add_action("admin_enqueue_scripts",function(){if(MFPP_Mutuelle_Manager::allowed() && sanitize_key($_GET["page"]??"")==="mfpp-members")wp_enqueue_script("mfpp-floating-actions",plugins_url("floating-actions.js",__FILE__),[],"4.3.4",true);});

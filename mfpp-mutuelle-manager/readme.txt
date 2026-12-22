@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 4.3.3
+MFPP Mutuelle Manager — Version 4.3.4
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -51,3 +51,8 @@ Notifications visuelles des opérations métier.
 * Correction du formulaire de création et de modification des tickets médicaux : URL AJAX explicite, sans collision avec le champ action.
 * Réponses AJAX et erreurs de session/connexion plus explicites ; préservation des champs et protection contre les doubles envois.
 * Aucune migration SQL supplémentaire ; droits cliniques, journalisation et blocage des structures inactives inchangés.
+
+= 4.3.4 =
+* Tickets clôturés verrouillés pour medical_director : consultation et PDF possibles, modification, réouverture et ajouts liés bloqués.
+* Administrateur : accès complet inchangé. Manager : gestion des tickets clôturés uniquement (consultation, mise à jour et réouverture) ; création et suppression non autorisées.
+* Contrôles d’accès serveur et contrôle transactionnel sous verrou SQL, y compris actes, suivis et documents. Aucune migration supplémentaire.
