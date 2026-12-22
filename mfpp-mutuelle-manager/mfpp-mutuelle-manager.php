@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MFPP Mutuelle Manager
  * Description: Gestion professionnelle des adhésions, ménages, ayants droit, cotisations et statistiques de la Mutuelle Famille, Protection et Progrès (MFPP).
- * Version: 3.1.0
+ * Version: 3.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: mfpp-mutuelle-manager
@@ -208,3 +208,5 @@ MFPP_Mutuelle_Manager::init();
 add_action('wp_ajax_mfpp_paid_history', array('MFPP_Mutuelle_Manager','paid_history'));
 
 require_once __DIR__."/medical.php";
+
+require_once __DIR__."/reporting.php";
