@@ -1,0 +1,35 @@
+/* MFPP back-office only. Adapt to available WordPress content width. */
+#wpbody-content .mfpp-wrap,#wpbody-content .mfpp-report{max-width:none;width:auto;min-width:0;box-sizing:border-box;container-type:inline-size}
+.mfpp-wrap :is(.mfpp-panel,.mfpp-card,.med-chart,.med-services),.mfpp-report section{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
+.mfpp-wrap .mfpp-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.mfpp-wrap .med-chart-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mfpp-wrap .med-service-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid,.mfpp-cards,.med-chart-grid,.med-service-grid)>*,.mfpp-profile-grid>*{min-width:0}
+.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid) label{min-width:0;overflow-wrap:anywhere}
+.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]):not([type=hidden]),select,textarea){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.mfpp-wrap :is(input[type=checkbox],input[type=radio]){width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;min-height:18px!important;max-height:18px!important;flex:0 0 18px!important;padding:0!important}
+.mfpp-wrap input[type=radio]{border-radius:50%!important}
+.mfpp-wrap :is(button,.button,input[type=submit],input[type=button]),.mfpp-report :is(button,.button),.mfpp-profile-dialog :is(button,.button){width:auto;max-width:100%;min-width:0;flex:0 0 auto;justify-self:start;align-self:start;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.mfpp-wrap .mfpp-eye{width:29px!important;height:29px!important;flex:0 0 29px!important;padding:4px!important}
+.mfpp-wrap .dashicons,.mfpp-report .dashicons{flex-shrink:0}
+.mfpp-wrap .mfpp-round-photo,.mfpp-wrap .mfpp-profile-person img{aspect-ratio:1;object-fit:cover!important;border-radius:50%!important;flex-shrink:0}
+.mfpp-menu-hero .mfpp-hero-logo{box-sizing:content-box;aspect-ratio:1;flex:none}
+.mfpp-menu-hero .mfpp-banner-profile{width:auto;flex:0 1 auto;max-width:100%;box-sizing:border-box}
+.mfpp-wrap .mfpp-table-scroll,.mfpp-report .report-table{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;box-sizing:border-box}
+.mfpp-wrap .mfpp-table-scroll>table,.mfpp-report .report-table>table{display:table;width:100%;min-width: max-content;overflow:visible}
+.mfpp-wrap .mfpp-table-scroll td,.mfpp-report .report-table td{max-width:420px;overflow-wrap:anywhere}
+.mfpp-wrap .mfpp-table-scroll:focus-visible{outline:2px solid #174a96;outline-offset:2px}
+.mfpp-wrap .mfpp-map-layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.mfpp-map-layout svg{max-width:100%;height:auto;display:block}.mfpp-map-layout svg[hidden]{display:none}
+.mfpp-wrap dialog,.mfpp-report dialog{box-sizing:border-box;max-width:calc(100vw - 24px)!important;max-height:85vh;max-height:85dvh;overflow:auto}
+.mfpp-profile-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+.mfpp-profile-head,.mfpp-profile-person,.mfpp-profile-actions,.mfpp-report .report-summary{flex-wrap:wrap}
+.mfpp-profile-head img,.mfpp-profile-person img{flex-shrink:0}
+.mfpp-feedback-dialog .mfpp-feedback-icon{flex:none;aspect-ratio:1}
+.mfpp-inactive-popup-message{box-sizing:border-box;max-width:min(480px,100%);overflow-wrap:anywhere}
+.mfpp-report form>*{min-width:0;max-width:100%}
+@container (max-width:900px){.mfpp-wrap .mfpp-map-layout{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:650px){.mfpp-menu-hero{padding:20px;flex-wrap:wrap;gap:14px;min-height:0}.mfpp-menu-hero .mfpp-hero-logo{width:58px;height:58px}.mfpp-menu-hero .mfpp-hero-copy h2{font-size:24px}.mfpp-menu-hero .mfpp-banner-profile{margin-left:auto}.mfpp-wrap .mfpp-panel,.mfpp-report section{padding:14px}.mfpp-medical .med-tab{flex:0 1 auto;justify-content:flex-start}}
+@container (max-width:480px){.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid,.med-chart-grid,.med-service-grid){grid-template-columns:minmax(0,1fr)}.mfpp-wrap .mfpp-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.mfpp-menu-hero .mfpp-hero-copy{flex-basis:calc(100% - 85px)}.mfpp-wrap .med-bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:6px}}
+@media(max-width:782px){#wpbody-content .mfpp-wrap,#wpbody-content .mfpp-report{margin-right:10px}.mfpp-wrap .mfpp-panel,.mfpp-report section{padding:14px}.mfpp-wrap .mfpp-map-layout{grid-template-columns:minmax(0,1fr)}.mfpp-menu-hero .mfpp-banner-profile{width:auto}.mfpp-wrap .mfpp-profile-dialog{padding:12px!important}}
