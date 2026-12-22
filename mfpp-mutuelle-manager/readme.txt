@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 4.3.2
+MFPP Mutuelle Manager — Version 4.3.3
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -46,3 +46,8 @@ Notifications visuelles des opérations métier.
 
 = 3.9.0 =
 * Alertes visuelles pour les structures sanitaires inactives.
+
+= 4.3.3 =
+* Correction du formulaire de création et de modification des tickets médicaux : URL AJAX explicite, sans collision avec le champ action.
+* Réponses AJAX et erreurs de session/connexion plus explicites ; préservation des champs et protection contre les doubles envois.
+* Aucune migration SQL supplémentaire ; droits cliniques, journalisation et blocage des structures inactives inchangés.
