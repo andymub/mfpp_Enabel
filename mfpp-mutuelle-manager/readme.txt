@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 3.1.0
+MFPP Mutuelle Manager — Version 3.7.5
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
