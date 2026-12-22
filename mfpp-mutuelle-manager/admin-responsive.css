@@ -33,3 +33,10 @@
 @container (max-width:650px){.mfpp-menu-hero{padding:20px;flex-wrap:wrap;gap:14px;min-height:0}.mfpp-menu-hero .mfpp-hero-logo{width:58px;height:58px}.mfpp-menu-hero .mfpp-hero-copy h2{font-size:24px}.mfpp-menu-hero .mfpp-banner-profile{margin-left:auto}.mfpp-wrap .mfpp-panel,.mfpp-report section{padding:14px}.mfpp-medical .med-tab{flex:0 1 auto;justify-content:flex-start}}
 @container (max-width:480px){.mfpp-wrap :is(.mfpp-formgrid,.mfpp-med-grid,.med-chart-grid,.med-service-grid){grid-template-columns:minmax(0,1fr)}.mfpp-wrap .mfpp-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.mfpp-menu-hero .mfpp-hero-copy{flex-basis:calc(100% - 85px)}.mfpp-wrap .med-bar-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:6px}}
 @media(max-width:782px){#wpbody-content .mfpp-wrap,#wpbody-content .mfpp-report{margin-right:10px}.mfpp-wrap .mfpp-panel,.mfpp-report section{padding:14px}.mfpp-wrap .mfpp-map-layout{grid-template-columns:minmax(0,1fr)}.mfpp-menu-hero .mfpp-banner-profile{width:auto}.mfpp-wrap .mfpp-profile-dialog{padding:12px!important}}
+
+/* Journal: contrast and compact, borderless detail action. */
+.mfpp-wrap table.mfpp-audit-table thead th{background:#09245f!important;color:#fff!important;font-weight:700!important}
+.mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye{display:inline-flex;align-items:center;justify-content:center;appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;color:#174a96!important;cursor:pointer;vertical-align:middle}
+.mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye:hover{color:#09245f!important}
+.mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye:focus-visible{outline:2px solid #174a96!important;outline-offset:2px}
+.mfpp-wrap table.mfpp-audit-table .mfpp-audit-eye .dashicons{width:21px;height:21px;font-size:21px}
