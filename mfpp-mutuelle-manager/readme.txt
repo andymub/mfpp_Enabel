@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 3.8.1
+MFPP Mutuelle Manager — Version 3.8.2
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -40,3 +40,6 @@ Restrictions par rôle, consultation des bénéficiaires et rapports filtrés.
 
 = 3.8.1 =
 * Affichage du rôle et du nom du compte connecté dans la bannière principale.
+
+= 3.8.2 =
+Notifications visuelles des opérations métier.
