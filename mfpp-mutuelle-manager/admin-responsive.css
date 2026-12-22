@@ -48,3 +48,5 @@
 .mfpp-wrap .mfpp-bulk-toggle:focus-visible{outline:2px solid #087344;outline-offset:3px}
 .mfpp-wrap :is(#mfpp-bulk-member,#mfpp-bulk-dependent){margin:0 0 18px;background:#f5faf7;border:1px solid #b9ddc7;box-shadow:none}
 .mfpp-wrap :is(#mfpp-bulk-member,#mfpp-bulk-dependent)[hidden],.mfpp-wrap #mfpp-bulk-dependent [hidden]{display:none!important}
+
+#mfpp-bulk-warning{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#fff8e8;color:#92400e;border:1px solid #f2c46b;border-radius:16px;padding:24px;text-align:center;box-shadow:0 12px 48px #09245f40;font-size:15px;line-height:1.5;pointer-events:none}#mfpp-bulk-warning strong{font-size:18px}#mfpp-bulk-warning p{margin:10px 0 0;font-size:15px}#mfpp-bulk-warning[hidden]{display:none!important}
