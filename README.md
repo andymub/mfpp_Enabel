@@ -1,3 +1,7 @@
+![MFPP Mutuelle Manager — Présentation du site public et du back office](assets/mfpp-presentation.png)
+
+<sub>Illustration de présentation : interfaces et chiffres de démonstration, sans données réelles.</sub>
+
 # MFPP Mutuelle Manager
 
 Plugin WordPress de gestion administrative, financière et médicale de la **Mutuelle Famille, Protection et Progrès (MFPP)**.
