@@ -7,6 +7,6 @@ function mfpp_feedback($message,$type='success') {
 add_action('admin_enqueue_scripts',function(){
     $page=sanitize_key($_GET['page']??'');
     if(strpos($page,'mfpp-')!==0 || !MFPP_Mutuelle_Manager::allowed())return;
-    wp_enqueue_style('mfpp-feedback',plugins_url('feedback.css',__FILE__),[], '3.8.3');
-    wp_enqueue_script('mfpp-feedback',plugins_url('feedback.js',__FILE__),[], '3.8.3',true);
+    wp_enqueue_style('mfpp-feedback',plugins_url('feedback.css',__FILE__),[], '3.8.4');
+    wp_enqueue_script('mfpp-feedback',plugins_url('feedback.js',__FILE__),[], '3.8.4',true);
 });
