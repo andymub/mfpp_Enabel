@@ -1,0 +1,33 @@
+MFPP Mutuelle Manager — Version 2.0.0
+=====================================
+Installation:
+- Sauvegarder WordPress et sa base avant installation.
+- Admin WordPress > Extensions > Ajouter > Téléverser une extension.
+- Installer mfpp-mutuelle-manager.zip puis activer.
+- Menu MFPP Mutuelle (visible aux administrateurs et au rôle Gestionnaire MFPP).
+
+Shortcodes:
+- [mfpp_statistiques] : indicateurs agrégés (total adhérents, femmes, hommes, actifs, ayants droit), sans données identifiantes.
+- [mfpp_preinscription] : formulaire public de préinscription sans création de compte WordPress.
+
+Inclus:
+- Fiche adhérent basée sur les champs du contrat décrits par l'utilisateur: identité, naissance, nationalité, sexe,
+  profession, état civil, pièce identité, coordonnées, personne de contact, adresse, type/catégorie adhésion,
+  ménage, bouquet, province, ville, dates, statut, cotisation et devise.
+- 26 provinces DRC (liste déroulante). Villes sélectionnées selon province pour le formulaire admin (liste d'exemples).
+- Ayants droit (conjoint/enfant/parent/autre), avec informations individuelles.
+- Paiements et cotisations (CDF/USD, cash/bank/mobile money, référence, période, type).
+- Dashboard KPI, hommes/femmes, actifs, préinscriptions en attente, ayants droit, encaissements par devise,
+  distribution géographique visuelle.
+- Registre, mise à jour de statut, exports CSV (adhérents, ayants droit, paiements).
+- Role/capability de gestion dédiée, nonce, validation, sanitisation, escaping.
+
+Limites de portée (à ne pas confondre avec fonctions déjà réalisées):
+- Le mapping des villes est une liste d'exemples de grandes villes/centres et ne constitue pas un référentiel exhaustif
+  des villes et territoires de RDC; champ ville peut nécessiter évolution.
+- Les options de bouquet sont pour l'instant saisies comme texte, les tarifs et règles du flyer (180.000 FC tranche,
+  3.000 FC droit adhésion, 5.000 FC carte, délai de 3 mois) ne sont pas automatisés/configurables en catalogue.
+- Pas encore carte imprimable/QR, gestion de sinistres/prestations médicales, remboursement, règles d'éligibilité,
+  échéancier automatique/arriérés calculés, multi-sites, journal d'audit, ni reporting avancé temporel.
+- Version prototype à tester en staging, pas audit sécurité ni garantie de compatibilité hébergement.
+- Ne pas entrer des données de santé réelles dans le prototype. Sauvegardez, HTTPS et contrôlez les accès.
