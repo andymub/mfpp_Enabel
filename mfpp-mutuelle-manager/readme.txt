@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 2.1.0
+MFPP Mutuelle Manager — Version 3.1.0
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -31,3 +31,5 @@ Limites de portée (à ne pas confondre avec fonctions déjà réalisées):
   échéancier automatique/arriérés calculés, multi-sites, journal d'audit, ni reporting avancé temporel.
 - Version prototype à tester en staging, pas audit sécurité ni garantie de compatibilité hébergement.
 - Ne pas entrer des données de santé réelles dans le prototype. Sauvegardez, HTTPS et contrôlez les accès.
+
+3.1.0 : espace Direction médicale à onglets, thème médical, bannière locale. Aucune migration supplémentaire.
