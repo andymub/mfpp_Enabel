@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MFPP Mutuelle Manager
  * Description: Gestion professionnelle des adhésions, ménages, ayants droit, cotisations et statistiques de la Mutuelle Famille, Protection et Progrès (MFPP).
- * Version: 3.8.4
+ * Version: 3.8.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: mfpp-mutuelle-manager
@@ -241,7 +241,7 @@ add_action('current_screen', function($screen) {
     add_filter('admin_footer_text', function($text) {
         return '<span style="color:#09245f;font-style:normal;line-height:1.6"><strong>© 2026 MFPP — Mutuelle Famille, Protection et Progrès</strong><br>Système intégré de gestion administrative, financière et médicale.<br><strong>Développé par Enabel</strong></span>';
     }, 99);
-    add_filter('update_footer', function($text) { return 'Version 3.8.4'; }, 99);
+    add_filter('update_footer', function($text) { return 'Version 3.8.5'; }, 99);
     add_action('admin_head', function() {
         echo '<style>#wpfooter{position:relative;display:flow-root;border-top:1px solid #dce3ee;padding-top:12px;padding-bottom:12px}#wpfooter #footer-left{max-width:100%;font-style:normal}#wpfooter #footer-upgrade{color:#09245f;font-weight:600}</style>';
     });
