@@ -33,3 +33,4 @@ Limites de portée (à ne pas confondre avec fonctions déjà réalisées):
 - Ne pas entrer des données de santé réelles dans le prototype. Sauvegardez, HTTPS et contrôlez les accès.
 
 3.1.0 : espace Direction médicale à onglets, thème médical, bannière locale. Aucune migration supplémentaire.
+3.3.1 : contrôle explicite des inscriptions publiques, villes dépendantes de la province et paramètres de couverture en lecture seule.
