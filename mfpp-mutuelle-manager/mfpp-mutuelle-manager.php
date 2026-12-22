@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MFPP Mutuelle Manager
  * Description: Gestion professionnelle des adhésions, ménages, ayants droit, cotisations et statistiques de la Mutuelle Famille, Protection et Progrès (MFPP).
- * Version: 3.8.5
+ * Version: 3.9.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: mfpp-mutuelle-manager
@@ -138,7 +138,24 @@ KEY entity_id (entity_id)
  static function notice($m,$type='success'){set_transient('mfpp_notice_'.get_current_user_id(),array('m'=>$m,'t'=>$type),45);}
  static function show_notice(){ $n=get_transient('mfpp_notice_'.get_current_user_id());if(!$n)return;delete_transient('mfpp_notice_'.get_current_user_id());mfpp_feedback($n['m'],$n['t']); }
  static function profile_banner(){ $u=wp_get_current_user(); $labels=['administrator'=>'Administrateur','manager'=>'Manager','financier'=>'Financier','medical_director'=>'Directeur médical']; $label=''; foreach($labels as $key=>$value){if(in_array($key,(array)$u->roles,true)){$label=$value;break;}} if(!$label)return ''; $name=trim($u->first_name.' '.$u->last_name); if($name==='')$name=$u->display_name; return '<div class="mfpp-banner-profile"><strong>'.esc_html($label).'</strong><span>'.esc_html($name).'</span></div>'; }
- static function start($title){echo '<div class="wrap mfpp-wrap"><h1>'.esc_html($title).'</h1>';self::show_notice();echo '<div class="mfpp-brand"><img src="'.esc_url(plugins_url('logo.png',__FILE__)).'" alt="MFPP"><strong>Mutuelle Famille, Protection et Progrès</strong>'.self::profile_banner().'</div>';}
+ static function hero($key,$title){
+ $themes=[
+ 'home'=>['care.jpeg','#09245f','Pilotage général · Indicateurs · Vue d’ensemble'],
+ 'members'=>['banner-members.jpg','#123c80','Adhésions · Ayants droit · Gestion des ménages'],
+ 'payments'=>['banner-payments.jpg','#07543e','Cotisations · Versements · Suivi des paiements'],
+ 'finance'=>['banner-finance.jpg','#10485b','Transactions · Recettes · Analyse financière'],
+ 'family'=>['banner-family.jpg','#35356e','Liens familiaux · Affiliations · Solidarité'],
+ 'medical'=>['medical-banner.jpeg','#075563','Coordination des soins · Orientation · Suivi des bénéficiaires'],
+ 'alerts'=>['banner-alerts.jpg','#783b12','Échéances · Rappels · Vigilance'],
+ 'reporting'=>['banner-reporting.jpg','#34445c','Rapports institutionnels · Données de gestion'],
+ 'reports'=>['banner-stats.jpg','#49336f','Indicateurs · Statistiques · Exports'],
+ 'audit'=>['banner-audit.jpg','#182b4c','Traçabilité · Historique · Contrôle'],
+ 'diagnostic'=>['banner-diagnostic.jpg','#34445c','Maintenance · Vérification de la base de données']];
+ $v=$themes[$key]??$themes['home'];
+ echo '<header class="mfpp-menu-hero" style="--mfpp-hero-color:'.esc_attr($v[1]).';--mfpp-hero-image:url(&quot;'.esc_url(plugins_url($v[0],__FILE__)).'&quot;)"><img class="mfpp-hero-logo" src="'.esc_url(plugins_url('logo.png',__FILE__)).'" alt="MFPP"><div class="mfpp-hero-copy"><small>MFPP • Mutuelle Famille, Protection et Progrès</small><h2>'.esc_html($title).'</h2><p>'.esc_html($v[2]).'</p></div>'.self::profile_banner().'</header>';
+ }
+ static function start($title){echo '<div class="wrap mfpp-wrap"><h1 class="screen-reader-text">'.esc_html($title).'</h1>';self::show_notice();$key=substr(sanitize_key($_GET['page']??'mfpp-home'),5);self::hero($key,$title);}
+
  static function statcard($label,$num,$decimals=0){echo '<div class="mfpp-card"><div class="lbl">'.esc_html($label).'</div><div class="num">'.esc_html(number_format_i18n((float)$num,$decimals)).'</div></div>';}
  static function dashboard(){if(!self::allowed())return;global $wpdb;$t=self::tables();$total=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']}");$active=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE status='active'");$female=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE gender='female'");$male=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE gender='male'");$deps=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['dependents']}");$payCDF=(float)$wpdb->get_var("SELECT COALESCE(SUM(amount),0) FROM {$t['payments']} WHERE currency='CDF'");$payUSD=(float)$wpdb->get_var("SELECT COALESCE(SUM(amount),0) FROM {$t['payments']} WHERE currency='USD'");$pending=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE status='pending'");
  self::start('Tableau de bord MFPP');echo '<p class="mfpp-subtle">Vue synthétique des adhésions et cotisations — données globales, sans informations médicales.</p><div class="mfpp-cards">';foreach(array('Adhérents'=>$total,'Adhérents actifs'=>$active,'Femmes'=>$female,'Hommes'=>$male,'Ayants droit'=>$deps,'Dossiers en attente'=>$pending,'Suspendus'=>(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE status='suspended'"),'Expirés'=>(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['members']} WHERE status='expired'"),'Enfants'=>(int)$wpdb->get_var("SELECT COUNT(*) FROM {$t['dependents']} WHERE relationship='child'"),'Personnes enregistrées'=>$total+$deps) as $l=>$n)self::statcard($l,$n);echo '</div><div class="mfpp-cards">';if(self::financial()){self::statcard('Cotisations encaissées (CDF)',number_format($payCDF,2,'.',''));self::statcard('Cotisations encaissées (USD)',number_format($payUSD,2,'.',''));}echo '</div><div class="mfpp-panel"><h2>Répartition par province</h2>';self::geography();echo '</div><div class="mfpp-panel"><h2>Accès rapides</h2><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=mfpp-members')).'">Consulter les adhérents</a> '.(self::financial()?'<a class="button" href="'.esc_url(admin_url('admin.php?page=mfpp-payments')).'">Enregistrer un paiement</a>':'').'</div></div>';}
@@ -241,10 +258,12 @@ add_action('current_screen', function($screen) {
     add_filter('admin_footer_text', function($text) {
         return '<span style="color:#09245f;font-style:normal;line-height:1.6"><strong>© 2026 MFPP — Mutuelle Famille, Protection et Progrès</strong><br>Système intégré de gestion administrative, financière et médicale.<br><strong>Développé par Enabel</strong></span>';
     }, 99);
-    add_filter('update_footer', function($text) { return 'Version 3.8.5'; }, 99);
+    add_filter('update_footer', function($text) { return 'Version 3.9.0'; }, 99);
     add_action('admin_head', function() {
         echo '<style>#wpfooter{position:relative;display:flow-root;border-top:1px solid #dce3ee;padding-top:12px;padding-bottom:12px}#wpfooter #footer-left{max-width:100%;font-style:normal}#wpfooter #footer-upgrade{color:#09245f;font-weight:600}</style>';
     });
 });
 
 require_once __DIR__."/feedback.php";
+
+add_action('admin_enqueue_scripts',function(){if(MFPP_Mutuelle_Manager::allowed() && strpos(sanitize_key($_GET['page']??''),'mfpp-')===0)wp_enqueue_style('mfpp-menu-hero',plugins_url('menu-hero.css',__FILE__),[], '3.9.0');},99);
