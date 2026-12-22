@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MFPP Mutuelle Manager
  * Description: Gestion professionnelle des adhésions, ménages, ayants droit, cotisations et statistiques de la Mutuelle Famille, Protection et Progrès (MFPP).
- * Version: 3.7.3
+ * Version: 3.7.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: mfpp-mutuelle-manager
@@ -10,7 +10,7 @@
 if (!defined('ABSPATH')) exit;
 final class MFPP_Mutuelle_Manager {
  const CAP='manage_mfpp';
- static function member_view_button($r){$data=(array)$r;unset($data['id']);$data['status']=self::status_labels()[$r->status]??$r->status;ob_start();MFPP_Private_Images::thumbnail('member',$r->id);$photo=ob_get_clean();return '<button type="button" class="button mfpp-member-view" title="Voir la fiche" aria-label="Voir la fiche adhérent" data-details="'.esc_attr(wp_json_encode($data)).'" data-photo="'.esc_attr($photo).'"><span class="dashicons dashicons-visibility" aria-hidden="true"></span></button>';}
+ static function member_view_button($r){$data=(array)$r;unset($data['id']);$data['status']=self::status_labels()[$r->status]??$r->status;ob_start();MFPP_Private_Images::thumbnail('member',$r->id);$photo=ob_get_clean();return '<button type="button" class="mfpp-eye mfpp-member-view" title="Voir la fiche" aria-label="Voir la fiche adhérent" data-pdf="'.esc_url(mfpp_profile_url('member',$r->id)).'" data-details="'.esc_attr(wp_json_encode($data)).'" data-photo="'.esc_attr($photo).'"><span class="dashicons dashicons-visibility" aria-hidden="true"></span></button>';}
  static function tables(){global $wpdb; return array('members'=>$wpdb->prefix.'mfpp_members','dependents'=>$wpdb->prefix.'mfpp_dependents','payments'=>$wpdb->prefix.'mfpp_payments','relationships'=>$wpdb->prefix.'mfpp_relationships','audit'=>$wpdb->prefix.'mfpp_audit_logs');}
  static function provinces(){return array('Kinshasa','Kongo-Central','Kwango','Kwilu','Mai-Ndombe','Équateur','Mongala','Nord-Ubangi','Sud-Ubangi','Tshuapa','Tshopo','Bas-Uele','Haut-Uele','Ituri','Nord-Kivu','Sud-Kivu','Maniema','Tanganyika','Haut-Lomami','Lualaba','Haut-Katanga','Kasaï','Kasaï-Central','Kasaï-Oriental','Lomami','Sankuru');}
  static function cities(){return array(
@@ -222,5 +222,7 @@ add_action('wp_ajax_mfpp_dependent_list',function(){
  check_ajax_referer('mfpp-dependent-list','nonce');global $wpdb;$t=MFPP_Mutuelle_Manager::tables();$mid=absint($_POST['member_id']??0);
  $rows=$wpdb->get_results($wpdb->prepare("SELECT d.*, CONCAT(m.member_no,' — ',m.first_name,' ',m.last_name) AS member FROM {$t['dependents']} d JOIN {$t['members']} m ON m.id=d.member_id WHERE d.member_id=%d ORDER BY d.id DESC",$mid),ARRAY_A);
  if($wpdb->last_error)wp_send_json_error('Erreur SQL',500);
- foreach($rows as &$r){$r['photo']='';if(get_option('mfpp_images_schema')==='1'&&$wpdb->get_var($wpdb->prepare('SELECT object_id FROM '.MFPP_Private_Images::table().' WHERE kind=%s AND object_id=%d','dependent',$r['id'])))$r['photo']=MFPP_Private_Images::url('dependent',$r['id']);}unset($r);wp_send_json_success($rows);
+ foreach($rows as &$r){$r['pdf']=mfpp_profile_url('dependent',$r['id']);$r['photo']='';if(get_option('mfpp_images_schema')==='1'&&$wpdb->get_var($wpdb->prepare('SELECT object_id FROM '.MFPP_Private_Images::table().' WHERE kind=%s AND object_id=%d','dependent',$r['id'])))$r['photo']=MFPP_Private_Images::url('dependent',$r['id']);}unset($r);wp_send_json_success($rows);
 });
+
+require_once __DIR__."/profile-sheet.php";
