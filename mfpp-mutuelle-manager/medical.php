@@ -96,7 +96,7 @@ final class MFPP_Medical {
 }
 add_action('admin_init',['MFPP_Medical','migrate']);add_action('admin_menu',['MFPP_Medical','menu'],30);add_action('admin_post_mfpp_med_save',['MFPP_Medical','save']);add_action('admin_post_mfpp_med_download',['MFPP_Medical','download']);
 
-add_action('admin_enqueue_scripts',function(){if(($_GET['page']??'')==='mfpp-med-dashboard' && MFPP_Medical::allowed()){wp_enqueue_style('mfpp-medical',plugins_url('medical.css',__FILE__),[], '4.3.4');wp_enqueue_script('mfpp-facility-warning',plugins_url('facility-warning.js',__FILE__),[], '4.3.4',true);}});
+add_action('admin_enqueue_scripts',function(){if(($_GET['page']??'')==='mfpp-med-dashboard' && MFPP_Medical::allowed()){wp_enqueue_style('mfpp-medical',plugins_url('medical.css',__FILE__),[], '4.3.5');wp_enqueue_script('mfpp-facility-warning',plugins_url('facility-warning.js',__FILE__),[], '4.3.5',true);}});
 
 add_action('admin_post_mfpp_med_ticket_action',['MFPP_Medical','ticket_action']);add_action('admin_post_mfpp_med_ticket_pdf',['MFPP_Medical','ticket_pdf']);
 

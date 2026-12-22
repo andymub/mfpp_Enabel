@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 4.3.4
+MFPP Mutuelle Manager — Version 4.3.5
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
@@ -56,3 +56,10 @@ Notifications visuelles des opérations métier.
 * Tickets clôturés verrouillés pour medical_director : consultation et PDF possibles, modification, réouverture et ajouts liés bloqués.
 * Administrateur : accès complet inchangé. Manager : gestion des tickets clôturés uniquement (consultation, mise à jour et réouverture) ; création et suppression non autorisées.
 * Contrôles d’accès serveur et contrôle transactionnel sous verrou SQL, y compris actes, suivis et documents. Aucune migration supplémentaire.
+
+= 4.3.5 =
+* Rôle Agent d’adhésion (um_custom_role_1), déjà créé dans WordPress. La mise à jour lui attribue read et mfpp_agent_adhesion sans créer de nouveau rôle.
+* Menu limité aux adhérents et à la saisie des cotisations. Création en attente, modification des données de profil de ses propres dossiers, ayants droit et PDF.
+* Les paramètres contractuels, statuts, suppression, import groupé, rapports, finances, journal et direction médicale restent interdits.
+* Cotisations CDF/USD en ajout uniquement sur les dossiers créés par l’agent ; historique en lecture seule de ses propres saisies, journalisation et transaction.
+* Migration additive : colonne created_by dans les adhérents (anciens dossiers laissés à 0, sans attribution rétroactive). Ne pas supprimer le plugin ; installer par remplacement après sauvegarde.
