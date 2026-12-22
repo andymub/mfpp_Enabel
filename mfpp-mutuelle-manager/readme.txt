@@ -1,4 +1,4 @@
-MFPP Mutuelle Manager — Version 2.0.0
+MFPP Mutuelle Manager — Version 2.1.0
 =====================================
 Installation:
 - Sauvegarder WordPress et sa base avant installation.
